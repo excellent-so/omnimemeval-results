@@ -1,0 +1,52 @@
+{
+  "beam1m": {
+    "n": 700,
+    "score": "74.86",
+    "sd": "31.21",
+    "ci": [
+      "72.84",
+      "76.89"
+    ]
+  },
+  "lme": {
+    "n": 500,
+    "score": "83.80",
+    "ci": [
+      "80.40",
+      "87.00"
+    ],
+    "matched": 500,
+    "maasv_matched": "91.20",
+    "diff": "-7.40",
+    "diff_ci": [
+      "-10.60",
+      "-4.20"
+    ],
+    "by_category": {
+      "knowledge-update": [
+        78,
+        "84.62"
+      ],
+      "multi-session": [
+        133,
+        "76.69"
+      ],
+      "single-session-assistant": [
+        56,
+        "98.21"
+      ],
+      "single-session-preference": [
+        30,
+        "80.00"
+      ],
+      "single-session-user": [
+        70,
+        "95.71"
+      ],
+      "temporal-reasoning": [
+        133,
+        "78.95"
+      ]
+    }
+  }
+}

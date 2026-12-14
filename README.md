@@ -72,8 +72,35 @@ python3 tools/analyze_gate_193.py   # intervals; needs Maasv's two releases unpa
 Each run folder holds the harness's own files: search results, responses, judged records, grades, token usage,
 status files, the experiment config and the env snapshot (credentials are never in it).
 
+## BEAM 1M and LongMemEval-S, 2026-12-13 (release `beam1m-lme-20261213`)
+
+Same engine, harness, adapter, models and settings (engine defaults), pre-registered separately in
+`PREREG-NEXT-193.md` before any answer or judge call. LoCoMo was not run; the pre-registration says why.
+
+| Benchmark | Score (95% CI) | Context tokens / question | Coverage |
+|---|---|---|---|
+| BEAM 1M (35 conversations, 700 questions) | **74.86** ± 31.21 (72.84 to 76.89) | 25,122 | 700/700, 0 failed |
+| LongMemEval-S (500 questions) | **83.80** (80.40 to 87.00) | 25,247 | 500/500, 0 failed |
+
+LongMemEval-S against Maasv's published records (`lme-20261101-r2`, all 500 matched): Maasv 91.20, difference
+−7.40 (paired CI −10.60 to −4.20). By category: single-session-user 95.71, single-session-assistant 98.21,
+preference 80.00, temporal reasoning 78.95, multi-session 76.69, knowledge update 84.62.
+
+- **Data:** BEAM 1M `beam_1m.json` from `prepare_beam.py --scale 1m`; LongMemEval-S `longmemeval_s_cleaned.json` from
+  `prepare_longmemeval.py`. SHA-256s are in the pre-registration.
+- **Commands:** `tools/run-next-193.sh run_beam_eval.sh .env.recall --lib recall --scale 1m --version
+  excellent_v193_beam1m --workers 2` and `tools/run-next-193.sh run_lme_eval.sh .env.recall --lib recall --version
+  excellent_v193_lme --workers 2`: steps 1 to 2 first (with `--clear 1`), then `--from-step 3`.
+- **Resume, disclosed:** the LongMemEval-S judge step crashed at start because the run environment lacked the
+  harness's NLP-metric packages (`transformers` and others in `requirements_user_memory.txt`). They were installed and
+  the run resumed with `--from-step 4`; all 500 answers were already saved and unchanged.
+- **Disclosures:** Excellent's ranking was developed on 399 of the 500 LongMemEval-S questions; this run reports all
+  500. BEAM 1M was never used in development.
+- **Check:** `python3 tools/analyze_next_193.py` (needs Maasv's `lme-20261101-r2` release under `maasv-records/`).
+
 ## License
 
 The records contain BEAM questions, answer keys and conversation text, under CC BY-SA 4.0
-([BEAM](https://github.com/mohammadtavakoli78/BEAM)); the records are shared under the same license. The scripts are
+([BEAM](https://github.com/mohammadtavakoli78/BEAM)), and LongMemEval data, under MIT
+([LongMemEval](https://github.com/xiaowu0162/LongMemEval)); each run's records are shared under its dataset's license. The scripts are
 MIT.
