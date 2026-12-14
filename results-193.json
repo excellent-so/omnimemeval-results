@@ -1,0 +1,126 @@
+{
+  "recall_v193_beam100k": {
+    "version": "recall_v193_beam100k",
+    "scale": "100k",
+    "n": 400,
+    "score": "75.88",
+    "ci": [
+      "72.84",
+      "78.81"
+    ],
+    "matched": 400,
+    "text_mismatch": 0,
+    "maasv_matched": "76.38",
+    "diff": "-0.50",
+    "diff_ci": [
+      "-3.18",
+      "2.50"
+    ],
+    "heldout_n": 160,
+    "heldout": "76.19",
+    "heldout_ci": [
+      "71.08",
+      "81.33"
+    ],
+    "heldout_diff": "-0.47",
+    "heldout_diff_ci": [
+      "-4.83",
+      "3.40"
+    ],
+    "dev_n": 240,
+    "dev": "75.68"
+  },
+  "recall_v193_beam10m": {
+    "version": "recall_v193_beam10m",
+    "scale": "10m",
+    "n": 200,
+    "score": "62.87",
+    "ci": [
+      "58.29",
+      "67.63"
+    ],
+    "matched": 200,
+    "text_mismatch": 0,
+    "maasv_matched": "65.09",
+    "diff": "-2.22",
+    "diff_ci": [
+      "-7.55",
+      "3.72"
+    ],
+    "heldout_n": 80,
+    "heldout": "65.35",
+    "heldout_ci": [
+      "60.35",
+      "70.35"
+    ],
+    "heldout_diff": "-4.24",
+    "heldout_diff_ci": [
+      "-8.68",
+      "1.63"
+    ],
+    "dev_n": 120,
+    "dev": "61.22"
+  },
+  "recall_v193_b8k_beam100k": {
+    "version": "recall_v193_b8k_beam100k",
+    "scale": "100k",
+    "n": 400,
+    "score": "74.60",
+    "ci": [
+      "71.44",
+      "77.47"
+    ],
+    "matched": 400,
+    "text_mismatch": 0,
+    "maasv_matched": "76.38",
+    "diff": "-1.78",
+    "diff_ci": [
+      "-5.17",
+      "1.30"
+    ],
+    "heldout_n": 160,
+    "heldout": "77.95",
+    "heldout_ci": [
+      "74.21",
+      "81.25"
+    ],
+    "heldout_diff": "1.30",
+    "heldout_diff_ci": [
+      "-1.03",
+      "3.95"
+    ],
+    "dev_n": 240,
+    "dev": "72.37"
+  },
+  "recall_v193_b8k_beam10m": {
+    "version": "recall_v193_b8k_beam10m",
+    "scale": "10m",
+    "n": 200,
+    "score": "59.64",
+    "ci": [
+      "55.14",
+      "64.37"
+    ],
+    "matched": 200,
+    "text_mismatch": 0,
+    "maasv_matched": "65.09",
+    "diff": "-5.45",
+    "diff_ci": [
+      "-9.82",
+      "-0.83"
+    ],
+    "heldout_n": 80,
+    "heldout": "63.21",
+    "heldout_ci": [
+      "56.34",
+      "70.08"
+    ],
+    "heldout_diff": "-6.38",
+    "heldout_diff_ci": [
+      "-9.66",
+      "-1.56"
+    ],
+    "dev_n": 120,
+    "dev": "57.26"
+  }
+}
